@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internships - AKVIP Technologies</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom CSS */
+        :root {
+            --primary-blue: #3b82f6;
+            --dark-blue: #1e40af;
+            --light-blue: #dbeafe;
+            --accent-purple: #8b5cf6;
+            --accent-green: #10b981;
+            --gray-dark: #374151;
+            --gray-light: #f3f4f6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8fafc;
+            color: var(--gray-dark);
+            line-height: 1.6;
+        }
+        
+        /* Navigation */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-blue);
+        }
+        
+        .nav-active {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+        
+        .nav-active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-blue);
+            border-radius: 2px;
+        }
+        
+        /* Hero Section */
+        .hero-internships {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1d4ed8 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-internships::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='20' viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21.184 20c.357-.13.72-.264 1.088-.402l1.768-.661C33.64 15.347 39.647 14 50 14c10.271 0 15.362 1.222 24.629 4.928.955.383 1.869.74 2.75 1.072h6.225c-2.51-.73-5.139-1.691-8.233-2.928C65.888 13.278 60.562 12 50 12c-10.626 0-16.855 1.397-26.66 5.063l-1.767.662c-2.475.923-4.66 1.674-6.724 2.275h6.335zm0-20C13.258 2.892 8.077 4 0 4V2c5.744 0 9.951-.574 14.85-2h6.334zM77.38 0C85.239 2.966 90.502 4 100 4V2c-6.842 0-11.386-.542-16.396-2h-6.225zM0 14c8.44 0 13.718-1.21 22.272-4.402l1.768-.661C33.64 5.347 39.647 4 50 4c10.271 0 15.362 1.222 24.629 4.928C84.112 12.722 89.438 14 100 14v-2c-10.271 0-15.362-1.222-24.629-4.928C65.888 3.278 60.562 2 50 2 39.374 2 33.145 3.397 23.34 7.063l-1.767.662C13.223 10.84 8.163 12 0 12v2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.1;
+        }
+        
+        /* Process Timeline */
+        .process-timeline {
+            position: relative;
+        }
+        
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary-blue), var(--accent-purple));
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        @media (max-width: 768px) {
+            .process-timeline::before {
+                left: 30px;
+            }
+        }
+        
+        .timeline-item {
+            position: relative;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: white;
+            border: 4px solid var(--primary-blue);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline-dot {
+                left: 30px;
+            }
+        }
+        
+        /* Cards */
+        .info-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-blue);
+        }
+        
+        .benefit-card {
+            transition: all 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Section Headers */
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-blue);
+            border-radius: 2px;
+        }
+        
+        /* Tabs */
+        .tab-button {
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button.active {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Statistics */
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-purple));
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Buttons */
+        .btn-apply {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-apply:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-apply:active {
+            transform: translateY(0);
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .mobile-menu.active {
+            max-height: 400px;
+        }
+        
+        /* FAQ Accordion */
+        .faq-item {
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .faq-question {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            color: var(--primary-blue);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .faq-answer.active {
+            max-height: 500px;
+        }
+        
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-blue);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">A</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">AKVIP</h1>
+                        <p class="text-xs text-gray-600">Technologies</p>
+                    </div>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Home</a>
+                    <a href="internships.html" class="nav-link nav-active text-blue-600 font-medium">Internships</a>
+                    <a href="domains.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Domains</a>
+                    <a href="apply.html" class="btn-apply px-6 py-2 rounded-lg font-medium">Apply Now</a>
+                    <a href="verify.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Verify Certificate</a>
+                    <a href="contact.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Contact</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-menu md:hidden">
+                <div class="flex flex-col space-y-3 py-4 border-t">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 font-medium py-2 px-4 hover:bg-gray-100 rounded-lg">Home</a>
+                    <a href="internships.html" class="text-blue-600 font-medium py-2 px-4 bg-blue-50 rounded-lg">Internships</a>
+                    <a href="domains.html" class="text-gray-700 hover:text-blue-600 font-medium py-2 px-4 hover:bg-gray-100 rounded-lg">Domains</a>
+                    <a href="apply.html" class="btn-apply py-2 px-4 rounded-lg font-medium text-center">Apply Now</a>
+                    <a href="verify.html" class="text-gray-700 hover:text-blue-600 font-medium py-2 px-4 hover:bg-gray-100 rounded-lg">Verify Certificate</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-blue-600 font-medium py-2 px-4 hover:bg-gray-100 rounded-lg">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-internships text-white py-16 md:py-24">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">AKVIP Internships</h1>
+                <p class="text-xl md:text-2xl mb-8 text-blue-100">Structured, project-based programs designed for student success</p>
+                <a href="#process" class="inline-flex items-center text-white font-medium hover:text-blue-100">
+                    <i class="fas fa-arrow-down mr-2 animate-bounce"></i>
+                    Learn How It Works
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="stat-card text-white p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold mb-2">500+</div>
+                    <div class="text-blue-100">Interns Placed</div>
+                </div>
+                <div class="stat-card text-white p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold mb-2">94%</div>
+                    <div class="text-blue-100">Completion Rate</div>
+                </div>
+                <div class="stat-card text-white p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold mb-2">4.8/5</div>
+                    <div class="text-blue-100">Satisfaction Score</div>
+                </div>
+                <div class="stat-card text-white p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold mb-2">20+</div>
+                    <div class="text-blue-100">Industry Domains</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How Internships Work Section -->
+    <section id="process" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-3xl font-bold text-gray-800">How Our Internships Work</h2>
+            <p class="text-gray-600 mb-12 max-w-3xl">Our structured internship process ensures you gain maximum value from your experience</p>
+            
+            <!-- Process Tabs -->
+            <div class="mb-8">
+                <div class="flex flex-wrap gap-2 mb-8">
+                    <button class="tab-button px-6 py-3 rounded-lg bg-gray-200 text-gray-700 font-medium active" data-tab="process">
+                        Process
+                    </button>
+                    <button class="tab-button px-6 py-3 rounded-lg bg-gray-200 text-gray-700 font-medium" data-tab="duration">
+                        Duration
+                    </button>
+                    <button class="tab-button px-6 py-3 rounded-lg bg-gray-200 text-gray-700 font-medium" data-tab="projects">
+                        Projects
+                    </button>
+                    <button class="tab-button px-6 py-3 rounded-lg bg-gray-200 text-gray-700 font-medium" data-tab="discipline">
+                        Discipline
+                    </button>
+                </div>
+                
+                <!-- Process Tab -->
+                <div id="process-tab" class="tab-content active">
+                    <div class="process-timeline">
+                        <!-- Step 1 -->
+                        <div class="timeline-item mb-12 md:mb-16">
+                            <div class="timeline-dot"></div>
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div class="md:text-right md:pr-12">
+                                    <h3 class="text-xl font-bold text-gray-800 mb-2">1. Application & Screening</h3>
+                                    <p class="text-gray-600">Submit your application with resume and portfolio. Our team reviews and shortlists candidates.</p>
+                                </div>
+                                <div class="md:pl-12">
+                                    <div class="bg-white p-6 rounded-xl shadow-sm info-card">
+                                        <div class="text-blue-600 mb-3">
+                                            <i class="fas fa-file-alt text-2xl"></i>
+                                        </div>
+                                        <ul class="space-y-2 text-gray-700">
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                                <span>Online application form</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                                <span>Resume and portfolio review</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                                <span>Initial screening call</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2 -->
+                        <div class="timeline-item mb-12 md:mb-16">
+                            <div class="timeline-dot"></div>
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div class="md:text-right md:pr-12">
+                                    <div class="bg-white p-6 rounded-xl shadow-sm info-card">
+                                        <div class="text-blue-600 mb-3">
+                                            <i class="fas fa-user-check text-2xl"></i>
+                                        </div>
+                                        <ul class="space-y-2 text-gray-700">
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                                <span>Technical assessment</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                                <span>Domain-specific interview</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                                <span>Project discussion</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="md:pl-12">
+                                    <h3 class="text-xl font-bold text-gray-800 mb-2">2. Selection & Onboarding</h3>
+                                    <p class="text-gray-600">Selected candidates go through interviews and receive project assignment with mentor pairing.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3 -->
+                        <div class="timeline-item mb-12 md:mb-16">
+                            <div class="timeline-dot"></div>
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div class="md:text-right md:pr-12">
+                                    <h3 class="text-xl font-bold text-gray-800 mb-2">3. Project Execution</h3>
+                                    <p class="text-gray-600">Work on real-world projects with weekly milestones, mentor guidance, and peer collaboration.</p>
+                                </div>
+                                <div class="md:pl-12">
+                                    <div class="bg-white p-6 rounded-xl shadow-sm info-card">
+                                        <div class="text-blue-600 mb-3">
+                                            <i class="fas fa-tasks text-2xl"></i>
+                                        </div>
+                                        <ul class="space-y-2 text-gray-700">
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                                <span>Weekly progress reviews</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                                <span>Mentor feedback sessions</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                                <span>Project documentation</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 4 -->
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div class="md:text-right md:pr-12">
+                                    <div class="bg-white p-6 rounded-xl shadow-sm info-card">
+                                        <div class="text-blue-600 mb-3">
+                                            <i class="fas fa-award text-2xl"></i>
+                                        </div>
+                                        <ul class="space-y-2 text-gray-700">
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                                <span>Final project submission</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                                <span>Performance evaluation</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                                <span>Certificate issuance</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="md:pl-12">
+                                    <h3 class="text-xl font-bold text-gray-800 mb-2">4. Completion & Certification</h3>
+                                    <p class="text-gray-600">Submit final project, receive evaluation, and get verified certificate with performance report.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Duration Tab -->
+                <div id="duration-tab" class="tab-content">
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="bg-white p-8 rounded-xl shadow-sm info-card">
+                            <div class="text-blue-600 mb-4">
+                                <i class="fas fa-calendar-week text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Short-Term</h3>
+                            <p class="text-gray-700 mb-4">4-8 weeks intensive programs</p>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Ideal for beginners</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Single project focus</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Quick skill development</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-white p-8 rounded-xl shadow-sm info-card border-2 border-blue-500">
+                            <div class="text-blue-600 mb-4">
+                                <i class="fas fa-calendar-alt text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Medium-Term</h3>
+                            <p class="text-gray-700 mb-4">2-4 months comprehensive programs</p>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Most popular option</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Multiple projects</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>In-depth learning</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-white p-8 rounded-xl shadow-sm info-card">
+                            <div class="text-blue-600 mb-4">
+                                <i class="fas fa-calendar-day text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Long-Term</h3>
+                            <p class="text-gray-700 mb-4">5-6 months advanced programs</p>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Research-oriented</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Complex project portfolio</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                    <span>Publication opportunities</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Projects Tab -->
+                <div id="projects-tab" class="tab-content">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-white p-8 rounded-xl shadow-sm info-card">
+                            <div class="text-green-600 mb-4">
+                                <i class="fas fa-laptop-code text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Real-World Projects</h3>
+                            <p class="text-gray-700 mb-4">Work on actual industry problems and create solutions</p>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-start">
+                                    <i class="fas fa-star text-yellow-500 mt-1 mr-2"></i>
+                                    <span>Industry-relevant problem statements</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-star text-yellow-500 mt-1 mr-2"></i>
+                                    <span>Client requirements (where applicable)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-star text-yellow-500 mt-1 mr-2"></i>
+                                    <span>Portfolio-ready deliverables</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-star text-yellow-500 mt-1 mr-2"></i>
+                                    <span>GitHub repository with clean code</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-white p-8 rounded-xl shadow-sm info-card">
+                            <div class="text-purple-600 mb-4">
+                                <i class="fas fa-project-diagram text-4xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-3">Project Types</h3>
+                            <p class="text-gray-700 mb-4">Diverse project categories based on domain</p>
+                            <ul class="space-y-2 text-gray-600">
+                                <li class="flex items-start">
+                                    <i class="fas fa-code-branch text-purple-500 mt-1 mr-2"></i>
+                                    <span>Web Applications (Full Stack)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-chart-line text-purple-500 mt-1 mr-2"></i>
+                                    <span>Data Analysis & Visualization</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-robot text-purple-500 mt-1 mr-2"></i>
+                                    <span>Machine Learning Models</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-mobile-alt text-purple-500 mt-1 mr-2"></i>
+                                    <span>Mobile Applications</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-bullhorn text-purple-500 mt-1 mr-2"></i>
+                                    <span>Marketing Campaigns</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Discipline Tab -->
+                <div id="discipline-tab" class="tab-content">
+                    <div class="bg-white p-8 rounded-xl shadow-sm">
+                        <h3 class="text-2xl font-bold mb-6 text-gray-800">Structured Discipline & Accountability</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <div class="flex items-start mb-4">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fas fa-clock text-blue-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800 mb-2">Weekly Schedule</h4>
+                                        <p class="text-gray-600">Dedicated 15-30 hours per week with flexible timing</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start mb-4">
+                                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fas fa-check-circle text-green-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800 mb-2">Milestone Tracking</h4>
+                                        <p class="text-gray-600">Weekly deliverables and progress reporting</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex items-start mb-4">
+                                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fas fa-comments text-purple-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800 mb-2">Regular Check-ins</h4>
+                                        <p class="text-gray-600">Weekly mentor meetings and progress reviews</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fas fa-chart-bar text-red-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-gray-800 mb-2">Performance Metrics</h4>
+                                        <p class="text-gray-600">Code quality, documentation, and project completion</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 p-6 bg-blue-50 rounded-lg">
+                            <h4 class="font-bold text-gray-800 mb-3">Accountability System</h4>
+                            <p class="text-gray-700">
+                                Our structured system ensures consistent progress through regular checkpoints, 
+                                clear expectations, and constructive feedback. Interns who miss deadlines receive 
+                                support to get back on track.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-3xl font-bold text-gray-800">Benefits of AKVIP Internships</h2>
+            <p class="text-gray-600 mb-12 max-w-3xl">Why our internships provide exceptional value for students</p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="benefit-card bg-white p-8 rounded-xl shadow-md border border-gray-200">
+                    <div class="text-blue-600 mb-4">
+                        <i class="fas fa-certificate text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Verified Certificate</h3>
+                    <p class="text-gray-700">Industry-recognized certificate with verification system for employers</p>
+                </div>
+                
+                <div class="benefit-card bg-white p-8 rounded-xl shadow-md border border-gray-200">
+                    <div class="text-green-600 mb-4">
+                        <i class="fas fa-briefcase text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Portfolio Building</h3>
+                    <p class="text-gray-700">Real projects for your portfolio that demonstrate practical skills</p>
+                </div>
+                
+                <div class="benefit-card bg-white p-8 rounded-xl shadow-md border border-gray-200">
+                    <div class="text-purple-600 mb-4">
+                        <i class="fas fa-user-tie text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Mentorship</h3>
+                    <p class="text-gray-700">Guidance from industry professionals with regular feedback sessions</p>
+                </div>
+                
+                <div class="benefit-card bg-white p-8 rounded-xl shadow-md border border-gray-200">
+                    <div class="text-red-600 mb-4">
+                        <i class="fas fa-network-wired text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Industry Network</h3>
+                    <p class="text-gray-700">Connect with professionals and fellow interns for future opportunities</p>
+                </div>
+                
+                <div class="benefit-card bg-white p-8 rounded-xl shadow-md border border-gray-200">
+                    <div class="text-yellow-600 mb-4">
+                        <i class="fas fa-file-code text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Code Review</h3>
+                    <p class="text-gray-700">Professional code reviews to improve coding standards and practices</p>
+                </div>
+                
+                <div class="benefit-card bg-white p-8 rounded-xl shadow-md border border-gray-200">
+                    <div class="text-pink-600 mb-4">
+                        <i class="fas fa-graduation-cap text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Skill Development</h3>
+                    <p class="text-gray-700">Structured learning path with progressive skill enhancement</p>
+                </div>
+            </div>
+            
+            <div class="mt-12 bg-gradient-to-r from-blue-50 to-purple-50 p-8 rounded-2xl">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Ready to Start Your Journey?</h3>
+                        <p class="text-gray-600">Apply now and get matched with a project that aligns with your career goals</p>
+                    </div>
+                    <a href

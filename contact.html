@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - AKVIP Technologies</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom CSS */
+        :root {
+            --primary-blue: #3b82f6;
+            --dark-blue: #1e40af;
+            --light-blue: #dbeafe;
+            --accent-green: #10b981;
+            --accent-purple: #8b5cf6;
+            --accent-orange: #f59e0b;
+            --gray-dark: #374151;
+            --gray-light: #f3f4f6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8fafc;
+            color: var(--gray-dark);
+            line-height: 1.6;
+        }
+        
+        /* Navigation */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-blue);
+        }
+        
+        .nav-active {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+        
+        .nav-active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-blue);
+            border-radius: 2px;
+        }
+        
+        /* Hero Section */
+        .hero-contact {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1d4ed8 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='20' viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21.184 20c.357-.13.72-.264 1.088-.402l1.768-.661C33.64 15.347 39.647 14 50 14c10.271 0 15.362 1.222 24.629 4.928.955.383 1.869.74 2.75 1.072h6.225c-2.51-.73-5.139-1.691-8.233-2.928C65.888 13.278 60.562 12 50 12c-10.626 0-16.855 1.397-26.66 5.063l-1.767.662c-2.475.923-4.66 1.674-6.724 2.275h6.335zm0-20C13.258 2.892 8.077 4 0 4V2c5.744 0 9.951-.574 14.85-2h6.334zM77.38 0C85.239 2.966 90.502 4 100 4V2c-6.842 0-11.386-.542-16.396-2h-6.225zM0 14c8.44 0 13.718-1.21 22.272-4.402l1.768-.661C33.64 5.347 39.647 4 50 4c10.271 0 15.362 1.222 24.629 4.928C84.112 12.722 89.438 14 100 14v-2c-10.271 0-15.362-1.222-24.629-4.928C65.888 3.278 60.562 2 50 2 39.374 2 33.145 3.397 23.34 7.063l-1.767.662C13.223 10.84 8.163 12 0 12v2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.1;
+        }
+        
+        /* Contact Cards */
+        .contact-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-blue);
+        }
+        
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-blue), var(--accent-purple));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+        
+        .contact-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+        }
+        
+        .btn-email {
+            background: linear-gradient(135deg, #EA4335, #4285F4);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn-email:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(234, 67, 53, 0.3);
+        }
+        
+        /* Social Links */
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .social-linkedin { background-color: #0077B5; }
+        .social-twitter { background-color: #1DA1F2; }
+        .social-instagram { background-color: #E4405F; }
+        .social-facebook { background-color: #1877F2; }
+        .social-youtube { background-color: #FF0000; }
+        
+        /* FAQ Accordion */
+        .faq-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            border-color: var(--primary-blue);
+        }
+        
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            transition: background-color 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background-color: #f9fafb;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease;
+        }
+        
+        .faq-answer.active {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .mobile-menu.active {
+            max-height: 400px;
+        }
+        
+        /* Map Container */
+        .map-container {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+        }
+        
+        /* Success Message */
+        .success-message {
+            display: none;
+            background-color: #d1fae5;
+            border-left: 4px solid var(--accent-green);
+            padding: 20px;
+            border-radius: 8px;
+            color: #065f46;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .success-message.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Section Headers */
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-blue);
+            border-radius: 2px;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-blue);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563eb;
+        }
+        
+        /* Response Time Badge */
+        .response-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        /* Working Hours */
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .hours-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* Animation */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-slideUp {
+            animation: slideUp 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">A</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">AKVIP</h1>
+                        <p class="text-xs text-gray-600">Technologies</p>
+                    </div>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Home</a>
+                    <a href="internships.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Internships</a>
+                    <a href="domains.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Domains</a>
+                    <a href="apply.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Apply Now</a>
+                    <a href="verify.html" class="nav-link text-gray-700 hover:text-blue-600 font-medium">Verify Certificate</a>
+                    <a href="contact.html" class="nav-link nav-active text-blue-600 font-medium">Contact</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-menu md:hidden">
+                <div class="flex flex-col space-y-3 py-4 border-t">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 font-medium py-2 px-4 hover:bg-gray-100 rounded-lg">Home</a>
+                    <a href="internships.html" class="text-gray-700 hover:text-blue-600 font-medium py-2 px-4 hover:bg-gray-100 rounded-lg">Internships</a>
+                    <a href="domains.html" class="text-gray-700 hover:text-blue-600 font-medium py-2 px-4 hover:bg-gray-100 rounded-lg">Domains</a>
+                    <a href="apply.html" class="text-gray-700 hover:text-blue-600 font-medium py-2 px-4 hover:bg-gray-100 rounded-lg">Apply Now</a>
+                    <a href="verify.html" class="text-gray-700 hover:text-blue-600 font-medium py-2 px-4 hover:bg-gray-100 rounded-lg">Verify Certificate</a>
+                    <a href="contact.html" class="text-blue-600 font-medium py-2 px-4 bg-blue-50 rounded-lg">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-contact text-white py-16 md:py-24">
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">Contact Us</h1>
+                <p class="text-xl md:text-2xl mb-8 text-blue-100">Get in touch with AKVIP Technologies</p>
+                <div class="response-badge inline-flex items-center">
+                    <i class="fas fa-clock mr-2"></i>
+                    <span>Response Time: 24-48 Hours</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <!-- Contact Information Cards -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                    <!-- Email Card -->
+                    <div class="contact-card bg-white p-8 rounded-xl shadow-md animate-slideUp">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-envelope text-blue-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Email Us</h3>
+                        <p class="text-gray-600 mb-6">For general inquiries and support</p>
+                        <a href="mailto:internships@akvip.in" class="btn-email w-full">
+                            <i class="fas fa-paper-plane mr-2"></i> internships@akvip.in
+                        </a>
+                        <p class="text-gray-500 text-sm mt-4">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            We respond within 24 hours
+                        </p>
+                    </div>
+                    
+                    <!-- WhatsApp Card -->
+                    <div class="contact-card bg-white p-8 rounded-xl shadow-md animate-slideUp" style="animation-delay: 0.1s">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                            <i class="fab fa-whatsapp text-green-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">WhatsApp</h3>
+                        <p class="text-gray-600 mb-6">Quick queries and instant support</p>
+                        <a href="https://wa.me/91XXXXXXXXXX" class="btn-whatsapp w-full" target="_blank">
+                            <i class="fab fa-whatsapp mr-2"></i> +91 XXXXX XXXXX
+                        </a>
+                        <p class="text-gray-500 text-sm mt-4">
+                            <i class="fas fa-clock mr-1"></i>
+                            Mon-Sat, 10 AM - 6 PM
+                        </p>
+                    </div>
+                    
+                    <!-- Phone Card -->
+                    <div class="contact-card bg-white p-8 rounded-xl shadow-md animate-slideUp" style="animation-delay: 0.2s">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-phone text-purple-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Phone Support</h3>
+                        <p class="text-gray-600 mb-6">Call us for urgent inquiries</p>
+                        <a href="tel:+91XXXXXXXXXX" class="bg-gray-800 text-white font-medium py-3 px-6 rounded-lg w-full text-center block hover:bg-gray-900 transition duration-300">
+                            <i class="fas fa-phone-alt mr-2"></i> +91 XXXXX XXXXX
+                        </a>
+                        <p class="text-gray-500 text-sm mt-4">
+                            <i class="fas fa-headset mr-1"></i>
+                            Available during business hours
+                        </p>
+                    </div>
+                    
+                    <!-- Location Card -->
+                    <div class="contact-card bg-white p-8 rounded-xl shadow-md animate-slideUp" style="animation-delay: 0.3s">
+                        <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-map-marker-alt text-orange-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Location</h3>
+                        <p class="text-gray-600 mb-6">Based in India, serving globally</p>
+                        <div class="bg-gray-100 p-4 rounded-lg">
+                            <p class="text-gray-700 font-medium">
+                                <i class="fas fa-map-pin mr-2"></i> India
+                            </p>
+                            <p class="text-gray-500 text-sm mt-2">
+                                Remote internships available worldwide
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form & Info Section -->
+                <div class="grid lg:grid-cols-2 gap-12 mb-16">
+                    <!-- Contact Form -->
+                    <div>
+                        <h2 class="section-title text-3xl font-bold text-gray-800 mb-6">Send Us a Message</h2>
+                        <p class="text-gray-600 mb-8">Fill out the form below and we'll get back to you as soon as possible</p>
+                        
+                        <div class="contact-form p-6 md:p-8">
+                            <!-- Success Message -->
+                            <div id="successMessage" class="success-message mb-6">
+                                <div class="flex items-start">
+                                    <i class="fas fa-check-circle text-xl mr-3 mt-1"></i>
+                                    <div>
+                                        <h3 class="font-bold mb-1">Message Sent Successfully!</h3>
+                                        <p>Thank you for contacting us. We'll respond within 24-48 hours.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <form id="contactForm">
+                                <div class="space-y-6">
+                                    <!-- Name -->
+                                    <div>
+                                        <label for="name" class="block text-gray-700 font-medium mb-2">Full Name *</label>
+                                        <input type="text" id="name" class="form-input" placeholder="Enter your name" required>
+                                    </div>
+                                    
+                                    <!-- Email -->
+                                    <div>
+                                        <label for="email" class="block text-gray-700 font-medium mb-2">Email Address *</label>
+                                        <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+                                    </div>
+                                    
+                                    <!-- Phone -->
+                                    <div>
+                                        <label for="phone" class="block text-gray-700 font-medium mb-2">Phone Number (Optional)</label>
+                                        <input type="tel" id="phone" class="form-input" placeholder="Enter your phone number">
+                                    </div>
+                                    
+                                    <!-- Subject -->
+                                    <div>
+                                        <label for="subject" class="block text-gray-700 font-medium mb-2">Subject *</label>
+                                        <select id="subject" class="form-input" required>
+                                            <option value="">Select a subject</option>
+                                            <option value="internship">Internship Inquiry</option>
+                                            <option value="application">Application Status</option>
+                                            <option value="certificate">Certificate Verification</option>
+                                            <option value="partnership">Partnership Opportunity</option>
+                                            <option value="technical">Technical Support</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <!-- Message -->
+                                    <div>
+                                        <label for="message" class="block text-gray-700 font-medium mb-2">Message *</label>
+                                        <textarea id="message" class="form-input form-textarea" placeholder="Type your message here..." required></textarea>
+                                    </div>
+                                    
+                                    <!-- Submit Button -->
+                                    <button type="submit" class="btn-primary w-full">
+                                        <i class="fas fa-paper-plane mr-2"></i> Send Message
+                                    </button>
+                                    
+                                    <p class="text-gray-500 text-sm text-center">
+                                        * Required fields
+                                    </p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Information -->
+                    <div>
+                        <h2 class="section-title text-3xl font-bold text-gray-800 mb-6">Contact Information</h2>
+                        
+                        <!-- Working Hours -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-clock mr-2 text-blue-600"></i>
+                                Working Hours
+                            </h3>
+                            <div class="space-y-2">
+                                <div class="hours-item">
+                                    <span class="text-gray-700">Monday - Friday</span>
+                                    <span class="font-medium">9:00 AM - 6:00 PM</span>
+                                </div>
+                                <div class="hours-item">
+                                    <span class="text-gray-700">Saturday</span>
+                                    <span class="font-medium">10:00 AM - 4:00 PM</span>
+                                </div>
+                                <div class="hours-item">
+                                    <span class="text-gray-700">Sunday</span>
+                                    <span class="font-medium text-red-500">Closed</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-500 text-sm mt-4">
+                                <i class="fas fa-info-circle mr-1"></i>
+                                All times are in IST (India Standard Time)
+                            </p>
+                        </div>
+                        
+                        <!-- Social Links -->
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8">
+                            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                                <i class="fas fa-share-alt mr-2 text-purple-600"></i>
+                                Follow Us
+                            </h3>
+                            <p class="text-gray-600 mb-6">Stay updated with our latest news and opportunities</p>
+                            
+                            <div class="flex flex-wrap gap-4">
+                                <a href="#" class="social-link social-linkedin" title="LinkedIn">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="social-link social-twitter" title="Twitter">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="social-link social-instagram" title="Instagram">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="social-link social-facebook" title="Facebook">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="social-link social-youtube" title="YouTube">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                            </div>
+                            
+                            <p class="text-gray-500 text-sm mt-6">
+                                Connect with us for internship updates, tips, and success stories
+                            </p>
+                        </div>
+                        
+                        <!-- Map -->
+                        <div class="map-container">
+                            <div class="bg-gray-200 h-64 flex items-center justify-center">
+                                <div class="text-center">
+                                    <i class="fas fa-map-marked-alt text-4xl text-gray-400 mb-4"></i>
+                                    <h3 class="text-xl font-bold text-gray-700 mb-2">AKVIP Technologies</h3>
+                                    <p class="text-gray-600">Based in India</p>
+                                    <p class="text-gray-500 text-sm mt-2">Serving students globally with remote internships</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FAQ Section -->
+                <div class="mb-16">
+                    <h2 class="section-title text-3xl font-bold text-gray-800 mb-8 text-center">Frequently Asked Questions</h2>
+                    
+                    <div class="max-w-3xl mx-auto">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>How long does it take to get a response?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p class="text-gray-600">We typically respond within 24-48 hours during business days. For urgent matters, please use WhatsApp for faster response.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>What should I include in my inquiry?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p class="text-gray-600">Please include your full name, contact information, specific domain of interest (if applicable), and details about your query. This helps us provide you with the most accurate and helpful response.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>Can I schedule a call with the team?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p class="text-gray-600">Yes, after initial contact, we can schedule a call to discuss your specific requirements. Please send us an email with your availability and timezone.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>Do you offer international internships?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p class="text-gray-600">Yes, all our internships are remote and available to students worldwide. We have interns from various countries working on global projects.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>What's the best way to reach out for partnership inquiries?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p class="text-gray-600">For partnership or collaboration inquiries, please email us at <a href="mailto:partnerships@akvip.in" class="text-blue-600 underline">partnerships@akvip.in</a> with details about your organization and proposed collaboration.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Disclaimer Section -->
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-200">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Disclaimer</h2>
+                    
+                    <div class="space-y-4 text-gray-600">
+                        <p>
+                            <i class="fas fa-exclamation-circle text-blue-600 mr-2"></i>
+                            Internship verification details are published only after successful completion and internal validation by AKVIP Technologies.
+                        </p>
+                        <p>
+                            <i class="fas fa-exclamation-circle text-blue-600 mr-2"></i>
+                            Certificates are issued upon completion and verified work. AKVIP can change rules anytime.
+                        </p>
+                        <p>
+                            <i class="fas fa-exclamation-circle text-blue-600 mr-2"></i>
+                            All communications are confidential. We do not share your contact information with third parties without your consent.
+                        </p>
+                        <p>
+                            <i class="fas fa-exclamation-circle text-blue-600 mr-2"></i>
+                            Response times may vary during holidays or peak seasons. We appreciate your patience.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-8 pt-8 border-t text-center">
+                        <p class="text-gray-700">
+                            For immediate assistance, please contact:
+                        </p>
+                        <div class="flex flex-col sm:flex-row justify-center gap-4 mt-4">
+                            <a href="mailto:internships@akvip.in" class="font-medium text-blue-600 hover:text-blue-800">
+                                <i class="fas fa-envelope mr-2"></i> internships@akvip.in
+                            </a>
+                            <a href="https://wa.me/91XXXXXXXXXX" class="font-medium text-green-600 hover:text-green-800">
+                                <i class="fab fa-whatsapp mr-2"></i> +91 XXXXX XXXXX
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">A</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">AKVIP Technologies</h3>
+                            <p class="text-gray-400 text-sm">Real-World Internships</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        Providing structured, project-based internships to help students gain real-world experience.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition duration-300">Home</a></li>
+                        <li><a href="internships.html" class="text-gray-400 hover:text-white transition duration-300">Internships</a></li>
+                        <li><a href="domains.html" class="text-gray-400 hover:text-white transition duration-300">Domains</a></li>
+                        <li><a href="apply.html" class="text-gray-400 hover:text-white transition duration-300">Apply Now</a></li
